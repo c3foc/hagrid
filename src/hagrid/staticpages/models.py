@@ -1,6 +1,4 @@
-import markdown
 from django.db import models
-from django.utils.safestring import mark_safe
 
 
 class StaticPage(models.Model):
@@ -19,6 +17,10 @@ class StaticPage(models.Model):
     show_navbar = models.BooleanField(default=True)
     show_footer = models.BooleanField(default=True)
     show_title = models.BooleanField(default=True)
+    auto_scroll_speed = models.PositiveIntegerField(
+        default=0,
+        help_text="Automatic scroll speed in pixels per second. Set to 0 to disable.",
+    )
     show_in_footer = models.BooleanField(default=False, db_index=True)
     show_in_header = models.BooleanField(default=False, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -29,6 +31,7 @@ class StaticPage(models.Model):
 
     @property
     def content_rendered(self):
-        if self.content_mode == self.ContentMode.HTML:
-            return mark_safe(self.content)
-        return mark_safe(markdown.markdown(self.content))
+        """Render content without template context; use the template tag to pass context."""
+        from .templating import render_content
+
+        return render_content(self)

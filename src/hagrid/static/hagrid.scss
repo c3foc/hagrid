@@ -566,7 +566,7 @@ table.table-sticky-head {
     line-height: 32px;
     border-radius: 4px;
     margin: 8px;
-    //color: $background;
+    color: var(--bs-body-bg);
     //font-family: $fontBase;
     font-weight: bold;
     text-align: center;

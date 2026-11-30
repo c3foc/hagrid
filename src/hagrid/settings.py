@@ -108,7 +108,7 @@ INSTALLED_APPS = [
     "django_eventstream",
     "django_htmx",
     "rest_framework",
-    "hagrid.products",
+    "hagrid.products.apps.ProductsConfig",
     "hagrid.reservations",
     "hagrid.gallery",
     "hagrid.api",

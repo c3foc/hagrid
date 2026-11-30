@@ -24,7 +24,7 @@
         <p>The dashboard is currently not available.</p>
     {% endif %}
 
-    <a id="sizes" name="sizes"></a>
+    <a id="sizes"></a>
     {% if store_settings.dashboard_is_public or request.user.is_superuser %}
         {% include 'dashboard/product_availability.html' with product_availabilities=product_availabilities %}
     {% endif %}
