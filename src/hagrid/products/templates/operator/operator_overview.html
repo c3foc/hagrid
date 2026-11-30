@@ -19,11 +19,12 @@
                 {% endif %}
 
             </p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url 'admin:operations_event_changelist' %}">Event</a>
                 <a class="btn btn-secondary" href="{% url 'admin:operations_openstatus_changelist' %}">Open Status</a>
                 <a class="btn btn-secondary" href="{% url 'admin:products_storesettings_changelist' %}1/change/">Store
                     Settings</a>
+                <a class="btn btn-secondary" href="{% url 'admin:themes_theme_changelist' %}">Setup theme</a>
                 <a class="btn btn-secondary" href="{% url 'admin:staticpages_staticpage_changelist' %}">Pages</a>
                 <a class="btn btn-primary" href="{% url 'admin:index' %}">All models</a>
             </p>
@@ -32,14 +33,14 @@
                 Setup size scales with sizes and associate products within categories.
                 Then setup event-specific designs, combine with products, set available sizes and prices.
             </p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url 'admin:products_productcategory_changelist' %}">Product
                     Categories</a>
                 <a class="btn btn-secondary" href="{% url 'admin:products_product_changelist' %}">Products</a>
                 <a class="btn btn-secondary" href="{% url 'admin:products_sizescale_changelist' %}">Sizescales</a>
                 <a class="btn btn-secondary" href="{% url 'admin:products_size_changelist' %}">Sizes</a>
             </p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url 'admin:products_design_changelist' %}">1. Design</a>
                 <a class="btn btn-secondary" href="{% url 'admin:products_designvariation_changelist' %}">2. Design
                     Variation</a>
@@ -52,7 +53,7 @@
             <h2>Availabilitiy and Stock</h2>
             <p>These are the tools for managing <b>all products</b> at once. They are big and slow, the same tools are
                 available per product below.</p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url "variation_availability_config" %}">All availabilities</a>
                 <a class="btn btn-secondary" href="{% url "variation_count_config" %}">All counts</a>
             </p>
@@ -60,12 +61,12 @@
         <div class="col-sm-6">
             <h2>Reservations</h2>
             <p>Go here to manage reservations.</p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url "reservationadministration" %}">Reservations</a>
             </p>
             <h2>Item counting</h2>
             <p>Keep the current item count with these features:</p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url 'variation_count_overview' %}">Count queue</a>
                 <a class="btn btn-secondary" href="{% url 'variation_count_log' %}">Count log</a>
                 <a class="btn btn-secondary" href="{% url 'admin:products_countaccesscode_changelist' %}">Count
@@ -73,7 +74,7 @@
             </p>
             <h2>Statistics</h2>
             <p>These tools give insights on fashion operations.</p>
-            <p>
+            <p class="d-flex flex-wrap gap-2">
                 <a class="btn btn-secondary" href="{% url 'variation_availability_event_list' %}">History of
                     availabilities</a>
                 <a class="btn btn-secondary" href="{% url 'reservationstatistics' %}">Item reservations</a>

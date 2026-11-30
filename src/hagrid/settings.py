@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "hagrid.api",
     "hagrid.operations",
     "hagrid.staticpages",
+    "hagrid.themes",
 ]
 
 LOGIN_URL = "admin:login"
@@ -152,6 +153,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "hagrid.products.context.contextprocessor",
                 "hagrid.staticpages.context.context_processor",
+                "hagrid.themes.context.context_processor",
                 "django.template.context_processors.csp",
             ],
         },
@@ -278,8 +280,7 @@ SECURE_CSP = {
 
 ENABLE_DEBUG_TOOLBAR = env.bool("DEBUG_TOOLBAR", False)
 if ENABLE_DEBUG_TOOLBAR:
-    INSTALLED_APPS.append("django_extensions")
-    INSTALLED_APPS.append("debug_toolbar")
+    INSTALLED_APPS.extend(("django_extensions", "debug_toolbar"))
     MIDDLEWARE.insert(0, "debug_toolbar.middleware.DebugToolbarMiddleware")
     INTERNAL_IPS = env.list("INTERNAL_IPS", default=["127.0.0.1"])
 

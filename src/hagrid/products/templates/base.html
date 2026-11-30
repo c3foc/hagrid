@@ -10,6 +10,9 @@
         {% compress css %}
             <link href="{% static "bootstrap/css/bootstrap.css" %}" rel="stylesheet">
             <link rel="stylesheet" type="text/x-scss" href="{% static "hagrid.scss" %}"/>
+            {% for theme in active_themes %}
+                <link rel="stylesheet" type="text/css" href="{% static theme.path %}"/>
+            {% endfor %}
         {% endcompress %}
 
         {% compress js %}
@@ -26,7 +29,7 @@
         {% endblock %}
     </head>
     <body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' class="d-flex flex-column min-vh-100">
-        <nav class="navbar navbar-expand-md border-body" data-bs-theme="dark">
+        <nav class="navbar navbar-expand-md border-body bg-dark" data-bs-theme="dark">
             <div class="container">
                 <a class="navbar-brand" href="{% url 'dashboard' %}">c3foc</a>
                 <div class="d-flex flex-row">

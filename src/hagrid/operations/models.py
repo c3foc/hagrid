@@ -10,13 +10,13 @@ class Event(models.Model):
     day_1 = models.DateField()
     last_day = models.DateField()
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         verbose_name = "Event"
         verbose_name_plural = "Events"
         ordering = ["-day_1"]
+
+    def __str__(self):
+        return self.name
 
 
 class OpenStatus(models.Model):

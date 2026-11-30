@@ -159,7 +159,7 @@ def generate_collection_list(reservation: Reservation, distinct_required=False):
         article_list = []
         for entry in variation_dict:
             article_list.append((entry, variation_dict[entry]))
-        groups.append(sorted(article_list, key=lambda t: t[0].__str__()))
+        groups.append(sorted(article_list, key=lambda t: str(t[0])))
 
     return groups, titles
 

@@ -12,9 +12,9 @@ class StaticPage(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return self.title
+
     @property
     def content_rendered(self):
         return mark_safe(markdown.markdown(self.content))
-
-    def __str__(self):
-        return self.title

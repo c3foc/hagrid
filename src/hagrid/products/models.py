@@ -44,12 +44,12 @@ class StoreSettings(models.Model):
         default=False,
     )
 
-    def __str__(self):
-        return "The Store Settings"
-
     class Meta:
         verbose_name = "Store Settings"
         verbose_name_plural = "Store Settings"
+
+    def __str__(self):
+        return "The Store Settings"
 
     def save(self, *args, **kwargs):
         self.id = 1
@@ -63,11 +63,11 @@ class ProductCategory(models.Model):
     name = models.CharField(max_length=200, unique=True)
     position = PositionField()
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         ordering = ["position"]
+
+    def __str__(self):
+        return self.name
 
 
 class Product(models.Model):
@@ -80,22 +80,22 @@ class Product(models.Model):
     )
     size_scale = models.ForeignKey("SizeScale", on_delete=models.PROTECT, related_name="products")
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         ordering = ["position"]
+
+    def __str__(self):
+        return self.name
 
 
 class SizeScale(models.Model):
     name = models.CharField(max_length=60, unique=True)
     position = PositionField()
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         ordering = ["position"]
+
+    def __str__(self):
+        return self.name
 
 
 class Size(models.Model):
@@ -103,11 +103,11 @@ class Size(models.Model):
     scale = models.ForeignKey(SizeScale, related_name="sizes", on_delete=models.CASCADE)
     position = PositionField(collection="scale")
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         ordering = ["position"]
+
+    def __str__(self):
+        return self.name
 
 
 class Design(models.Model):
@@ -115,11 +115,11 @@ class Design(models.Model):
     position = PositionField()
     event = models.ForeignKey(Event, related_name="designs", on_delete=models.CASCADE)
 
-    def __str__(self):
-        return f"{self.event!s} {self.name}"
-
     class Meta:
         ordering = ["position"]
+
+    def __str__(self):
+        return f"{self.event!s} {self.name}"
 
 
 class DesignVariation(models.Model):

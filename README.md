@@ -5,7 +5,7 @@ This is a software for merchandise sale at Chaos Communication Congress.
 
 ### Features
 
-* Configure Products (Hoodie, Shirt, Zipper, ...) in various sizes (Fitted M, Unisex 5XL, ...).
+* Configure Products (Hoodie, Shirt, Zipper, ...) in various sizes (Fitted M, Unisex 5XL, ...) and design variants over multiple events.
 * Display product availability in a public dashboard.
 * Allow teams to apply for and edit their reservations.
 * Let c3foc manage reservations.
@@ -26,6 +26,15 @@ Setting up hagrid for local development is simple.
 2. Run `./manage.py migrate` to setup a test database.
 3. Run `./manage.py devdata` to setup a default admin user (admin/admin) and some initial data).
 4. Run `./manage.py runserver` to start the local development server.
+
+#### Themes
+
+Every event uses its own design. You can add new themes by creating a new folder in `hagrid/static/themes/` and adding a `theme.css` file. The theme can be selected in the admin interface after clicking "Autodiscover themes" or running the `discover_themes` management command. Active theme's css will be loaded in the base template. Additionally, you can overwrite some image assets by placing them in the theme folder. The following images can be overwritten:
+
+- `c3foc-logo.svg`: Shown in the header of the dashboard.
+- `tshirt-small.svg`: Shown as a placeholder when there's no product image.
+
+Add the `|as_theme_static_path` filter to overwrite more images.
 
 #### Production
 

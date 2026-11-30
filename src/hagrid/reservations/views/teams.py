@@ -184,13 +184,12 @@ class ReservationPositionForm(forms.ModelForm):
         new_amount = max(0, cleaned_data.get("amount", 0))
         max_amount = max(0, variation.amount_initial - amount_reserved(variation) + old_amount)
         if variation and new_amount and new_amount > max_amount:
-            msg = (
-                "No {variation} available."
-                if max_amount == 0
-                else "Only {amount} {variation} available."
-            )
-            msg += " Choose {amount} at most."
-            self.add_error("amount", msg.format(amount=max_amount, variation=str(variation)))
+            if max_amount == 0:
+                msg = f"No {variation} available."
+            else:
+                msg = f"Only {max_amount} {variation} available."
+            msg += f" Choose {max_amount} at most."
+            self.add_error("amount", msg)
             if "readonly" in self.fields["amount"].widget.attrs:
                 del self.fields["amount"].widget.attrs["readonly"]
 

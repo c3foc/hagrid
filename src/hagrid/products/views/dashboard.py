@@ -50,7 +50,7 @@ class DashboardTable:
         Yield tuples of product name, price, size availabilities
         """
         for design_variation in self.design_variations:
-            size_mapping = {s: None for s in self._sizes}
+            size_mapping = dict.fromkeys(self._sizes)
             for size_variation in design_variation.size_variations.all():
                 size_mapping[size_variation.size] = size_variation
             yield str(design_variation), [size_mapping[size] for size in self._sizes]

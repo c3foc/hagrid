@@ -61,6 +61,9 @@ class ReservationEvent(models.Model):
     datetime = models.DateTimeField(auto_now=True)
     reservation = models.ForeignKey(Reservation, related_name="events", on_delete=models.CASCADE)
 
+    def __str__(self):
+        return f"{self.reservation!s}: {self.old_state} -> {self.new_state}"
+
 
 class ReservationPart(models.Model):
     title = models.CharField(max_length=100)
@@ -80,6 +83,9 @@ class ReservationPosition(models.Model):
     )
     part = models.ForeignKey(ReservationPart, related_name="positions", on_delete=models.CASCADE)
     amount = models.PositiveSmallIntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.amount} x {self.variation!s} in {self.part!s}"
 
     @property
     def price(self):

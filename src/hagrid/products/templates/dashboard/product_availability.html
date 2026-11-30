@@ -1,7 +1,7 @@
 {% load reservation %}
 {% load static %}
 {% load product %}
-
+{% load themes_extra %}
 
 {% spaceless %}
     <div id="availability-sections" hx-ext="sse" sse-connect="/api/events/availability-display/">
@@ -58,7 +58,7 @@
                                     </a>
                                 {% else %}
                                     <div class="product-image">
-                                        <img src="{% static 'tshirt-small.svg' %}" alt="t-shirt placeholder"/>
+                                        <img src="{% static 'tshirt-small.svg'|as_theme_static_path %}" alt="t-shirt placeholder"/>
                                     </div>
                                 {% endif %}
 

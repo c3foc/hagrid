@@ -1,0 +1,12 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block object-tools-items %}
+    <li>
+        <form action="{% url 'admin:themes_theme_setup' %}" method="post">
+            {% csrf_token %}
+            <button class="button" type="submit">{% translate "Autodiscover themes" %}</button>
+        </form>
+    </li>
+    {{ block.super }}
+{% endblock %}
