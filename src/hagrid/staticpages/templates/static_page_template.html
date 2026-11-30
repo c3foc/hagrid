@@ -1,8 +1,18 @@
 {% extends "base.html" %}
 
+{% block navbar %}
+    {% if static_page.show_navbar %}{{ block.super }}{% endif %}
+{% endblock %}
+
+{% block footer %}
+    {% if static_page.show_footer %}{{ block.super }}{% endif %}
+{% endblock %}
+
 {% block content %}
-    <h1>{{ static_page.title }}</h1>
+    {% if static_page.show_title %}
+        <h1>{{ static_page.title }}</h1>
+    {% endif %}
     <div>
-        {{ static_page.content_rendered|linebreaks }}
+        {{ static_page.content_rendered }}
     </div>
 {% endblock %}

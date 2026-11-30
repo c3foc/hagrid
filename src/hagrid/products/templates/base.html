@@ -29,54 +29,56 @@
         {% endblock %}
     </head>
     <body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' class="d-flex flex-column min-vh-100">
-        <nav class="navbar navbar-expand-md border-body bg-dark" data-bs-theme="dark">
-            <div class="container">
-                <a class="navbar-brand" href="{% url 'dashboard' %}">c3foc</a>
-                <div class="d-flex flex-row">
-                    <ul class="navbar-nav flex-row">
-                        <li class="nav-item me-2"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
-                        <li class="nav-item me-2"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
-                    </ul>
-                    {% if request.user.is_superuser or store_settings.reservations_link_in_navbar or store_settings.login_link_in_navbar %}
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#navbarAdditionalItems"
-                                aria-controls="navbarAdditionalItems" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                    {% endif %}
-                </div>
-                <div class="collapse navbar-collapse" id="navbarAdditionalItems">
-                    <ul class="navbar-nav">
-                        {% if request.user.is_superuser or store_settings.reservations_link_in_navbar %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'reservationapplication' %}">Apply for Reservation</a>
-                            </li>
+        {% block navbar %}
+            <nav class="navbar navbar-expand-md border-body bg-dark" data-bs-theme="dark">
+                <div class="container">
+                    <a class="navbar-brand" href="{% url 'dashboard' %}">c3foc</a>
+                    <div class="d-flex flex-row">
+                        <ul class="navbar-nav flex-row">
+                            <li class="nav-item me-2"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+                            <li class="nav-item me-2"><a class="nav-link" href="{% url 'gallery' %}">Gallery</a></li>
+                        </ul>
+                        {% if request.user.is_superuser or store_settings.reservations_link_in_navbar or store_settings.login_link_in_navbar %}
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#navbarAdditionalItems"
+                                    aria-controls="navbarAdditionalItems" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
                         {% endif %}
-                        {% for page in headerpages %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'staticpages' page.slug %}">{{ page.title }}</a>
-                            </li>
-                        {% endfor %}
-                        {% if request.user.is_superuser %}
-                            </ul>
-                            <ul class="navbar-nav right admin">
+                    </div>
+                    <div class="collapse navbar-collapse" id="navbarAdditionalItems">
+                        <ul class="navbar-nav">
+                            {% if request.user.is_superuser or store_settings.reservations_link_in_navbar %}
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{% url 'operator_overview' %}">Operator view</a>
+                                    <a class="nav-link" href="{% url 'reservationapplication' %}">Apply for Reservation</a>
                                 </li>
+                            {% endif %}
+                            {% for page in headerpages %}
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{% url 'admin:logout' %}">Logout</a>
+                                    <a class="nav-link" href="{% url 'staticpages' page.slug %}">{{ page.title }}</a>
                                 </li>
-                        {% elif store_settings.login_link_in_navbar %}
-                            </ul>
-                            <ul class="navbar-nav right">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{% url 'admin:login' %}?next=/">Login</a>
-                                </li>
-                        {% endif %}
-                    </ul>
+                            {% endfor %}
+                            {% if request.user.is_superuser %}
+                                </ul>
+                                <ul class="navbar-nav right admin">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{% url 'operator_overview' %}">Operator view</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{% url 'admin:logout' %}">Logout</a>
+                                    </li>
+                            {% elif store_settings.login_link_in_navbar %}
+                                </ul>
+                                <ul class="navbar-nav right">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="{% url 'admin:login' %}?next=/">Login</a>
+                                    </li>
+                            {% endif %}
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </nav>
+            </nav>
+        {% endblock %}
         <main role="main" class="flex-grow-1 container">
             {% if messages %}
                 {% for message in messages %}
@@ -89,15 +91,17 @@
             {% block content %}
             {% endblock %}
         </main>
-        <footer class="footer p-5">
-            <p class="text-center">
-                {% for page in footerpages %}
-                    <span><a href="{% url 'staticpages' page.slug %}">{{ page.title }}</a></span>
-                    {% if not forloop.last %}
-                        <span> &#183; </span>
-                    {% endif %}
-                {% endfor %}
-            </p>
-        </footer>
+        {% block footer %}
+            <footer class="footer p-5">
+                <p class="text-center">
+                    {% for page in footerpages %}
+                        <span><a href="{% url 'staticpages' page.slug %}">{{ page.title }}</a></span>
+                        {% if not forloop.last %}
+                            <span> &#183; </span>
+                        {% endif %}
+                    {% endfor %}
+                </p>
+            </footer>
+        {% endblock %}
     </body>
 </html>
