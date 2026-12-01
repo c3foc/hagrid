@@ -36,6 +36,20 @@ Every event uses its own design. You can add new themes by creating a new folder
 
 Add the `|as_theme_static_path` filter to overwrite more images.
 
+
+#### Development with Docker
+
+To use the `docker` setup for hagrid you need `docker` or `podman` and
+`docker-compose` or `podman-compose` installed on your machine.
+
+1. Run `docker-compose up` to start the local development server.
+2. Run `docker-compose exec web python ./manage.py migrate` to setup a test database.
+3. Run `docker-compose exec web python ./manage.py createsuperuser` to setup a default admin user.
+
+The first time `docker-compose up` is run it will build a docker image with all
+dependencies installed. If you change the dependencies you need to rebuild the image
+with `docker-compose build`.
+
 #### Production
 
 Make sure to adjust the following settings in a `.env` file for use in production. See `.env.example` for a template and https://django-environ.readthedocs.io/en/latest/index.html for documentation on value syntax.
