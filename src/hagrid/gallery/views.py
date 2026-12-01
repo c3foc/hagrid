@@ -8,8 +8,8 @@ from .models import GalleryImage
 @csrf_exempt
 @cache_page(10)
 def gallery_view(request):
-    if request.GET.get("d"):
-        images = GalleryImage.objects.filter(design_variation__in=request.GET.get("d"))
+    if request.GET.getlist("d"):
+        images = GalleryImage.objects.filter(design_variation__in=request.GET.getlist("d"))
     else:
         images = GalleryImage.objects.all()
 
