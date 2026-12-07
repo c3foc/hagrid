@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/2.1/ref/settings/
 import datetime
 import os
 from email.utils import getaddresses
+from importlib import metadata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -84,6 +85,12 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
 SITE_URL = env.str("SITE_URL").rstrip("/")
 CSRF_TRUSTED_ORIGINS = [SITE_URL]
+
+try:
+    HAGRID_VERSION = metadata.version("hagrid")
+except metadata.PackageNotFoundError:
+    # hagrid is not installed as a package (e.g. development setup)
+    HAGRID_VERSION = "dev"
 
 # Email config changed in django 6.1 and
 # must be replaced with the new MAILERS config and after https://github.com/joke2k/django-environ/pull/661

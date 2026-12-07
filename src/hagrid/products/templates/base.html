@@ -101,6 +101,11 @@
                         {% endif %}
                     {% endfor %}
                 </p>
+                {% if request.user.is_authenticated %}
+                    <p class="text-center">
+                        <small>version {{ HAGRID_VERSION }}</small>
+                    </p>
+                {% endif %}
             </footer>
         {% endblock %}
     </body>
