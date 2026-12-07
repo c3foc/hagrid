@@ -271,7 +271,7 @@ if not DEBUG and env.bool("EVENTSTREAM_USE_REDIS", True):
     EVENTSTREAM_REDIS = {
         "host": eventstream_redis_url.hostname,
         "port": eventstream_redis_url.port,
-        "db": eventstream_redis_url.path,
+        "db": int(str(eventstream_redis_url.path).lstrip("/")),
     }
 
 SECURE_CSP = {
