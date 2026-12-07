@@ -242,7 +242,7 @@ LOGGING = {
             "formatter": "default",
             "filters": [],
             "class": "logging.handlers.TimedRotatingFileHandler",
-            "filename": os.path.join(LOG_DIR, "ephios.log"),
+            "filename": os.path.join(LOG_DIR, "hagrid.log"),
             "when": "midnight",
             "backupCount": env.int("LOGGING_BACKUP_DAYS", default=14),
             "atTime": datetime.time(4),
@@ -250,7 +250,7 @@ LOGGING = {
         },
     },
     "loggers": {
-        "ephios": {
+        "hagrid": {
             "handlers": ["mail_admins", "console", "file"],
             "level": "DEBUG" if DEBUG else "INFO",
             "propagate": False,
