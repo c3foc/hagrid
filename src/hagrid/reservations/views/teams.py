@@ -1,3 +1,5 @@
+from functools import cached_property
+
 from django import forms
 from django.contrib import messages
 from django.db import transaction
@@ -11,7 +13,7 @@ from django.views.generic.base import TemplateView
 from django.views.generic.edit import FormView
 
 from hagrid.operations.models import Event
-from hagrid.products.models import Product, StoreSettings
+from hagrid.products.models import Product, SizeVariation, StoreSettings
 from hagrid.products.tables import ProductTable
 from hagrid.products.views.dashboard import get_current_open_status
 from hagrid.reservations import emails
@@ -147,48 +149,47 @@ class ReservationPartCreateView(View):
                 title=f"{reservation.team_name} #{number_of_parts + 1}",
             )
             return redirect("reservationpartdetail", secret=secret, part_id=new_part.id)
-        # return redirect('reservationdetail', secret=secret)
-
-
-def amount_reserved(variation):
-    return (
-        ReservationPosition.objects.filter(variation=variation).aggregate(reserved=Sum("amount"))[
-            "reserved"
-        ]
-        or 0
-    )
+        return redirect("reservationdetail", secret=secret)
 
 
 class ReservationPositionForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
-        disable_amount = kwargs.pop("disable_amount", False)
         super().__init__(*args, **kwargs)
         self.fields["variation"].widget = forms.NumberInput()
-        variation = self.initial["variation"]
-        old_amount = self.initial["amount"]
-        self.max_amount = max(0, variation.amount_initial - amount_reserved(variation) + old_amount)
+        self.variation = self.initial["variation"]
         self.fields["amount"].widget.attrs.update({
             "style": "width: 7ch;",
             "class": "variationcounthighlight",
             "max": self.max_amount,
         })
-        self.fields["amount"].disabled = disable_amount
-
         if self.max_amount == 0:
-            self.fields["amount"].widget.attrs.update({"readonly": ""})
+            self.fields["amount"].disabled = True
+
+    @cached_property
+    def max_amount(self):
+        old_amount = self.initial["amount"] or 0
+        amount_reserved = (
+            ReservationPosition.objects
+            .filter(variation=self.variation)
+            .exclude(part__reservation__state__in=[Reservation.STATE_CANCELLED])
+            .aggregate(reserved=Sum("amount"))["reserved"]
+            or 0
+        )
+        return max(
+            old_amount,
+            self.variation.amount_initial - amount_reserved - self.variation.amount_preordered,
+        )
 
     def clean(self):
         cleaned_data = super().clean()
         variation = cleaned_data["variation"]
-        old_amount = self.initial["amount"]
         new_amount = max(0, cleaned_data.get("amount", 0))
-        max_amount = max(0, variation.amount_initial - amount_reserved(variation) + old_amount)
-        if variation and new_amount and new_amount > max_amount:
-            if max_amount == 0:
+        if variation and new_amount and new_amount > self.max_amount:
+            if self.max_amount == 0:
                 msg = f"No {variation} available."
             else:
-                msg = f"Only {max_amount} {variation} available."
-            msg += f" Choose {max_amount} at most."
+                msg = f"Only {self.max_amount} {variation} available."
+            msg += f" Choose {self.max_amount} at most."
             self.add_error("amount", msg)
             if "readonly" in self.fields["amount"].widget.attrs:
                 del self.fields["amount"].widget.attrs["readonly"]
@@ -204,10 +205,20 @@ class ReservationPartTitleForm(forms.ModelForm):
         fields = ["title"]
 
 
+def lock_products_for_reservable_events():
+    allow_reservations_from = get_current_open_status().allow_reservations_from.all()
+    list(
+        SizeVariation.objects.filter(
+            design_variation__design__event__in=allow_reservations_from
+        ).select_for_update()
+    )
+
+
 class ReservationPartDetailView(View):
     @require_reservation_state(Reservation.STATE_EDITABLE, superuser_bypass=True)
     @transaction.atomic()
     def post(self, request, secret, part_id):
+        lock_products_for_reservable_events()
         reservation_part = get_object_or_404(ReservationPart, id=part_id)
         variation_tables, variation_forms = self.get_variation_tables_and_forms(
             request, reservation_part
@@ -273,19 +284,14 @@ class ReservationPartDetailView(View):
 
         def render_variation_form(variation):
             prefix = f"{variation.id}"
-            disabled = (
-                variation.design_variation.design.event
-                not in get_current_open_status().allow_reservations_from.all()
-            )
+
             try:
                 amount = part_positions.get(variation=variation).amount
-                disabled = disabled and amount == 0
             except ReservationPosition.DoesNotExist:
                 amount = 0
             if request.POST:
                 form = ReservationPositionForm(
                     request.POST,
-                    disable_amount=disabled,
                     prefix=prefix,
                     initial={
                         "amount": amount,
@@ -297,7 +303,6 @@ class ReservationPartDetailView(View):
             else:
                 form = ReservationPositionForm(
                     prefix=prefix,
-                    disable_amount=disabled,
                     initial={
                         "amount": amount,
                         "variation": variation,
