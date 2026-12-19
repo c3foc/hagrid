@@ -56,7 +56,10 @@ build-backend = "hatchling.build"
 source = "uv-dynamic-versioning"
 
 [tool.uv-dynamic-versioning]
-fallback-version = "0.0.0"  # used if no VCS info is available, e.g. CI builds
+vcs = "git"
+style = "pep440"
+fallback-version = "0.0.0"  # used in CI when no vcs is available
+format-jinja = "{{ timestamp[:4] }}.{{ timestamp[4:6] }}.{{ timestamp[6:8] }}.{{ distance }}+t{{ timestamp[8:] }}.g{{ commit }}"
 
 [tool.uv]
 # as per https://github.com/ninoseki/uv-dynamic-versioning/blob/main/docs/tips.md#build-caching-and-editable-installs
