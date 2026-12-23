@@ -30,6 +30,10 @@ h2, .h2 {
   padding-right: .5em;
 }
 
+.dashboard-logo {
+  margin-block: 0;
+}
+
 @font-face {
     font-family: 'Hack';
     font-weight: 400;
