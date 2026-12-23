@@ -1,4 +1,5 @@
 import datetime
+import zoneinfo
 
 from scripts.data import events_37c3, variations_37c3
 
@@ -8,10 +9,8 @@ OPENING_HOURS = [
     (datetime.datetime(2023, 12, 29, 12, 0), datetime.datetime(2023, 12, 29, 21, 30)),
 ]
 
-# localize opening hours to Europe/Berlin
-import pytz
 
-TZ_BERLIN = pytz.timezone("Europe/Berlin")
+TZ_BERLIN = zoneinfo.ZoneInfo("Europe/Berlin")
 OPENING_HOURS = [
     (start.replace(tzinfo=TZ_BERLIN), end.replace(tzinfo=TZ_BERLIN)) for start, end in OPENING_HOURS
 ]
