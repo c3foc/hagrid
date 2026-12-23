@@ -340,3 +340,12 @@ h2, .h2 {
 .btn {
   --bs-btn-border-radius: 0em;
 }
+
+/* the 40C3 banner is a wide strip: let it span the full content width */
+.dashboard-logo {
+    align-self: stretch;
+}
+
+.dashboard-logo img {
+    max-width: 100%;
+}
