@@ -1,8 +1,10 @@
+import csv
 import math
 from typing import Any
 
 import numpy
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET
@@ -11,6 +13,60 @@ from hagrid.operations.models import Event, EventTime
 from hagrid.products.models import DesignVariation, SizeVariation
 
 MAX_FIT_DEGREE = 2
+
+
+@login_required()
+@require_GET
+def product_count_csv(request, event_id):
+    """
+    view for csv download with every size variation in this event with columns
+    event, product, design, size, amount_initial, amount_preordered, last_count, last_count_datetime
+    """
+    event = get_object_or_404(Event, id=event_id)
+    size_variations = (
+        SizeVariation.objects
+        .filter(design_variation__design__event=event)
+        .select_related("size", "design_variation__design")
+        .prefetch_related("count_events")
+    )
+
+    response = HttpResponse(content_type="text/csv")
+    response["Content-Disposition"] = f'attachment; filename="{event}-counts.csv"'
+
+    writer = csv.writer(response)
+    writer.writerow([
+        "event",
+        "product",
+        "design",
+        "size",
+        "amount_initial",
+        "amount_preordered",
+        "last_count",
+        "last_count_datetime",
+    ])
+
+    for size_variation in size_variations:
+        design_variation = size_variation.design_variation
+        design = design_variation.design
+        last_count = None
+        last_count_datetime = None
+        if size_variation.count_events.exists():
+            count_event = size_variation.count_events.order_by("-datetime").first()
+            last_count = count_event.count
+            last_count_datetime = count_event.datetime
+
+        writer.writerow([
+            str(event),
+            str(design_variation.product),
+            str(design),
+            str(size_variation.size),
+            size_variation.amount_initial,
+            size_variation.amount_preordered,
+            "" if last_count is None else last_count,
+            "" if last_count_datetime is None else last_count_datetime.isoformat(),
+        ])
+
+    return response
 
 
 @login_required()

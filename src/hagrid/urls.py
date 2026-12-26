@@ -30,7 +30,7 @@ from hagrid.products.views.config import (
     variation_count_config,
 )
 from hagrid.products.views.dashboard import dashboard
-from hagrid.products.views.stats import operator_stats
+from hagrid.products.views.stats import operator_stats, product_count_csv
 from hagrid.products.views.variation_count import (
     variation_count,
     variation_count_log,
@@ -51,6 +51,7 @@ urlpatterns = [
     p("operator/availability/<int:product_id>/", variation_availability_config),
     p("operator/variations/", size_variation_config),
     p("operator/stats/<int:event_id>/", operator_stats),
+    p("operator/stats/<int:event_id>/counts.csv", product_count_csv),
     p("operator/variations/<int:product_id>/", size_variation_config),
     p("operator/count/queue", variation_count_overview),
     p("operator/count/edit", variation_count_config),

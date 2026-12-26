@@ -6,6 +6,11 @@
     <h1 class="title">Stats at {{ event }}</h1>
 
     <h2>Open sale initial amounts</h2>
+    <p>
+        <a class="button" href="{% url 'product_count_csv' event.id %}">
+            Download product counts CSV
+        </a>
+    </p>
     {% if not request.GET.amount_open_sale_sizes %}
         <p>
             Computed by subtracting preorders from delivery amount.
