@@ -177,7 +177,7 @@ class ReservationPositionForm(forms.ModelForm):
         )
         return max(
             old_amount,
-            self.variation.amount_initial - amount_reserved - self.variation.amount_preordered,
+            self.variation.amount_open_sale - amount_reserved,
         )
 
     def clean(self):

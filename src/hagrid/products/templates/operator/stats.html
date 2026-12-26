@@ -5,6 +5,28 @@
 {% block content %}
     <h1 class="title">Stats at {{ event }}</h1>
 
+    <h2>Open sale initial amounts</h2>
+    {% if not request.GET.amount_open_sale_sizes %}
+        <p>
+            Computed by subtracting preorders from delivery amount.
+            <a href="{% querystring amount_open_sale_sizes=1 %}">Show all size variations.</a>
+        </p>
+    {% endif %}
+    <ul>
+        {% for design_variation, data in design_variation_amount_open_sale.items %}
+            <li>
+                {{ design_variation }}: {{ data.sum }}
+                {% if request.GET.amount_open_sale_sizes %}
+                    <ul>
+                        {% for size_variation, amount_open_sale in data.sizes.items %}
+                            <li>{{ size_variation }}: {{ amount_open_sale }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
     <h2>Stock and sale rate</h2>
     <div id="sale_rate_chart_container"></div>
 

@@ -80,7 +80,7 @@
                 <a class="btn btn-secondary" href="{% url 'reservationstatistics' %}">Item reservations</a>
                 {% if last_open_status.event %}
                     <a class="btn btn-secondary" href="{% url 'operator_stats' event_id=last_open_status.event.id %}">
-                        Sale Rate
+                        Statistics
                     </a>
                 {% endif %}
             </p>

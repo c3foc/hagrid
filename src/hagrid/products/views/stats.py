@@ -1,4 +1,5 @@
 import math
+from typing import Any
 
 import numpy
 from django.contrib.auth.decorators import login_required
@@ -7,7 +8,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET
 
 from hagrid.operations.models import Event, EventTime
-from hagrid.products.models import SizeVariation
+from hagrid.products.models import DesignVariation, SizeVariation
 
 MAX_FIT_DEGREE = 2
 
@@ -16,8 +17,37 @@ MAX_FIT_DEGREE = 2
 @require_GET
 def operator_stats(request, event_id):
     event = get_object_or_404(Event, id=event_id)
-    event_time = EventTime(event)
+    chart_data = build_sale_rate_chart_data(event)
 
+    design_variations = DesignVariation.objects.filter(design__event=event).prefetch_related(
+        "size_variations"
+    )
+    design_variation_amount_open_sale = {
+        str(design_variation): {
+            "sizes": (
+                s := {
+                    str(size_variation): size_variation.amount_open_sale
+                    for size_variation in design_variation.size_variations.all()
+                }
+            ),
+            "sum": sum(s.values()),
+        }
+        for design_variation in design_variations
+    }
+
+    return render(
+        request,
+        "operator/stats.html",
+        {
+            "event": event,
+            "chart_data": chart_data,
+            "design_variation_amount_open_sale": design_variation_amount_open_sale,
+        },
+    )
+
+
+def build_sale_rate_chart_data(event: Event) -> dict[str, Any]:
+    event_time = EventTime(event)
     coefficients = numpy.zeros((MAX_FIT_DEGREE + 1,))
     for variation in SizeVariation.objects.prefetch_related("count_events").all():
         xy = {}
@@ -83,21 +113,14 @@ def operator_stats(request, event_id):
         timeline = [{"x": x, "x2": x2, "y": i, "v": v} for (x, v), (x2, _) in pairs(avail)]
 
         availabilities.append({"variation": str(variation), "timeline": timeline})
-
-    return render(
-        request,
-        "operator/stats.html",
-        {
-            "event": event,
-            "chart_data": {
-                "now": event_time.datetime_to_event_time(timezone.now()),
-                "remainingStock": numpy.stack([stock_times, stock], axis=-1).tolist(),
-                "saleRate": rate.tolist(),
-                "downtimes": event_time.downtimes.tolist(),
-                "availabilities": availabilities,
-            },
-        },
-    )
+    chart_data = {
+        "now": event_time.datetime_to_event_time(timezone.now()),
+        "remainingStock": numpy.stack([stock_times, stock], axis=-1).tolist(),
+        "saleRate": rate.tolist(),
+        "downtimes": event_time.downtimes.tolist(),
+        "availabilities": availabilities,
+    }
+    return chart_data
 
 
 def pairs(it):
