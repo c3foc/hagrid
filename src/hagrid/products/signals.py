@@ -1,4 +1,5 @@
 import asyncio
+import random
 import re
 
 from asgiref.sync import async_to_sync
@@ -6,6 +7,7 @@ from django.dispatch import receiver
 from django.template.loader import render_to_string
 
 from hagrid.operations.models import Event
+from hagrid.products.models import Product
 from hagrid.products.views.dashboard import built_product_tables, get_current_open_status
 from hagrid.staticpages.templating import template_variables
 
@@ -19,10 +21,10 @@ def _render_sections(sections, context):
     )
 
 
-async def _build_event_sections(events, pricing_event):
+async def _build_event_sections(events, pricing_event, limit_to_products=None):
     async def build_section(event):
         current_event = pricing_event or event
-        tables = await built_product_tables(current_event, [event])
+        tables = await built_product_tables(current_event, [event], limit_to_products)
         return {"title": event.name, "tables": tables, "description": ""}
 
     return await asyncio.gather(*(build_section(event) for event in events))
@@ -68,7 +70,7 @@ def provide_template_variables(sender, **kwargs):
     current_event = current_status.event if current_status else None
 
     variables = {
-        "all_products_table": lambda page, context: _render_sections(
+        "all_products_table": lambda page, context, args: _render_sections(
             async_to_sync(_build_all_event_sections)(current_status),
             context,
         )
@@ -83,9 +85,32 @@ def provide_template_variables(sender, **kwargs):
     for placeholder_name, matching_events in event_names.items():
         if len(matching_events) == 1 and placeholder_name not in variables:
             event = matching_events[0]
-            variables[placeholder_name] = lambda page, context, event=event: _render_sections(
+            variables[placeholder_name] = lambda page, context, args, event=event: _render_sections(
                 async_to_sync(_build_event_sections)([event], current_event),
                 context,
             )
+            variables[f"{placeholder_name}_random_pick"] = lambda page, context, args, event=event: (
+                _render_sections(
+                    async_to_sync(_build_event_sections)(
+                        [event], current_event, limit_to_products=randomize_products_from_args(args)
+                    ),
+                    context,
+                )
+            )
 
     return variables
+
+
+def randomize_products_from_args(args):
+    """
+    the random_pick variable picks a random group of products from the given list of product sets in args.
+    args has the format of "1,2;3,4;5,6" where each group of products is separated by a semicolon and each product ID is separated by a comma.
+    Return value might be a queryset of products with ID 3 and 4.
+    """
+    try:
+        product_sets = [group.split(",") for group in args.split(";")]
+        return Product.objects.filter(
+            id__in=[int(product_id) for product_id in random.choice(product_sets)]
+        )
+    except (Product.DoesNotExist, ValueError):
+        return Product.objects.all()  # fail gracefully

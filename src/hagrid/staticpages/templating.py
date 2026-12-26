@@ -7,7 +7,7 @@ from django.utils.safestring import mark_safe
 
 template_variables = Signal()
 
-_PLACEHOLDER_PATTERN = re.compile(r"{{\s*([A-Za-z0-9_]+)\s*}}")
+_PLACEHOLDER_PATTERN = re.compile(r"{{\s*([A-Za-z0-9_]+)\s*(.*)\s*}}")
 
 
 def get_template_variables(static_page=None):
@@ -45,15 +45,15 @@ def render_content(static_page, context=None):
     else:
         content = static_page.content
 
-    placeholder_names = dict.fromkeys(_PLACEHOLDER_PATTERN.findall(content))
-    if not placeholder_names:
+    placeholders = _PLACEHOLDER_PATTERN.findall(content)
+    if not placeholders:
         return mark_safe(content)
 
     callbacks = get_template_variables(static_page)
     rendered_variables = {}
-    for name in placeholder_names:
+    for name, args in placeholders:
         if name in callbacks:
-            rendered_value = callbacks[name](static_page, context)
+            rendered_value = callbacks[name](static_page, context, args)
             if not isinstance(rendered_value, str):
                 raise TypeError(f"Template variable {name!r} must render to a string.")
             rendered_variables[name] = rendered_value

@@ -40,7 +40,7 @@ class PriceAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ["name", "position", "category"]
+    list_display = ["id", "name", "position", "category"]
     list_editable = ["position", "category"]
     list_filter = ["category"]
 

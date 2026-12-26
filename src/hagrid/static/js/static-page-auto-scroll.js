@@ -21,7 +21,7 @@
       if (maxScroll > 0) {
         const nextScroll = window.scrollY + direction * pixelsPerSecond * elapsed / 1000;
 
-        if (nextScroll >= maxScroll) {
+        if (nextScroll >= maxScroll - 1) {
           window.scrollTo(0, maxScroll);
           direction = -1;
         } else if (nextScroll <= 0) {

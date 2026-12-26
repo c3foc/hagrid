@@ -2,7 +2,7 @@ import asyncio
 from typing import Any
 
 from asgiref.sync import sync_to_async
-from django.db.models import Max, Min
+from django.db.models import Max, Min, QuerySet
 from django.shortcuts import render
 from django.template.loader import render_to_string
 from django.urls import reverse
@@ -136,7 +136,9 @@ async def dashboard(request):
     return await sync_to_async(lambda: render(request, "dashboard/dashboard.html", context))()
 
 
-async def built_product_tables(current_event: Event, events: list[Any]) -> list[Any]:
+async def built_product_tables(
+    current_event: Event, events: list[Any], limit_to_products: QuerySet | None = None
+) -> list[Any]:
     async def _produce_table(product):
         design_variations = (
             DesignVariation.objects
@@ -170,12 +172,14 @@ async def built_product_tables(current_event: Event, events: list[Any]) -> list[
         return table
 
     # gather tables and filter out None
+    if limit_to_products is None:
+        limit_to_products = Product.objects.all()
     return list(
         filter(
             bool,
             await asyncio.gather(*[
                 _produce_table(p)
-                async for p in Product.objects
+                async for p in limit_to_products
                 .select_related("size_scale")
                 .prefetch_related("size_scale__sizes")
                 .all()
