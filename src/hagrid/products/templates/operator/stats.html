@@ -9,6 +9,7 @@
     {% if not request.GET.amount_open_sale_sizes %}
         <p>
             Computed by subtracting preorders from delivery amount.
+            The total sum is {{ design_variation_amount_open_sale_sum }}.
             <a href="{% querystring amount_open_sale_sizes=1 %}">Show all size variations.</a>
         </p>
     {% endif %}

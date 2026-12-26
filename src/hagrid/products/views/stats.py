@@ -42,6 +42,9 @@ def operator_stats(request, event_id):
             "event": event,
             "chart_data": chart_data,
             "design_variation_amount_open_sale": design_variation_amount_open_sale,
+            "design_variation_amount_open_sale_sum": sum(
+                v["sum"] for v in design_variation_amount_open_sale.values()
+            ),
         },
     )
 
