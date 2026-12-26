@@ -103,6 +103,8 @@ def size_variation_config(request, product_id=None):
             amount_initial = form.cleaned_data["amount_initial"]
             amount_preordered = form.cleaned_data["amount_preordered"]
             if amount_initial is not None:
+                if amount_preordered is None:
+                    amount_preordered = 0
                 variation, created = SizeVariation.objects.get_or_create(
                     design_variation=form.cleaned_data["design_variation"],
                     size=form.cleaned_data["size"],
