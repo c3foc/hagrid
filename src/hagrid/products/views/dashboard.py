@@ -53,7 +53,8 @@ class DashboardTable:
             size_mapping = dict.fromkeys(self._sizes)
             for size_variation in design_variation.size_variations.all():
                 size_mapping[size_variation.size] = size_variation
-            yield str(design_variation), [size_mapping[size] for size in self._sizes]
+            title = str(design_variation.design)
+            yield title, [size_mapping[size] for size in self._sizes]
 
 
 def _open_status():

@@ -19,6 +19,37 @@ h2, .h2 {
     text-transform: none;
 }
 
+@media (max-width: 1023px) {
+
+  :root {
+    --grid-size: 40px;
+    --grid-border-width: 4px;
+  }
+
+  .product > .product-name h2 {
+    font-size: 1.3rem;
+  }
+
+  .product-price {
+    white-space: nowrap;
+  }
+
+  .grid-background {
+    background-position-x: 0;
+    padding-inline: 0;
+  }
+
+  .product .product-availabilities > h3 {
+    font-size: 1em;
+    hyphens: auto;
+    grid-column: span 3;
+  }
+  .product .product-availabilities .product-availability-tags {
+    grid-column-start: 4;
+  }
+
+}
+
 .navbar-brand {
     font-family: 'jersey10', sans-serif;
     color: var(--color-dark);
