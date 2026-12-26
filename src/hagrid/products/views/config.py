@@ -122,6 +122,10 @@ def size_variation_config(request, product_id=None):
                     variation.save()
                 elif created:
                     created_count += 1
+                    variation.availability = variation.get_computed_availability(
+                        for_count=amount_initial - amount_preordered
+                    )
+                    variation.save()
             else:
                 del_count, _ = SizeVariation.objects.filter(
                     design_variation=form.cleaned_data["design_variation"],

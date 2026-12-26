@@ -6,22 +6,22 @@
          hx-params="variation_{{ variation.id }}" hx-swap="none">
         {{ field.0.tag }}
         <label class="green" for="{{ field.1.id_for_label }}">
-            {% if variation.count is not None and variation.computed_availability|availability_class != "green" %}
+            {% if variation.count is not None and variation.get_computed_availability|availability_class != "green" %}
                 !?{% endif %}
         </label>
         {{ field.1.tag }}
         <label class="yellow" for="{{ field.2.id_for_label }}">
-            {% if variation.count is not None and variation.computed_availability|availability_class != "yellow" %}
+            {% if variation.count is not None and variation.get_computed_availability|availability_class != "yellow" %}
                 !?{% endif %}
         </label>
         {{ field.2.tag }}
         <label class="red" for="{{ field.0.id_for_label }}">
-            {% if variation.count is not None and variation.computed_availability|availability_class != "red" %}
+            {% if variation.count is not None and variation.get_computed_availability|availability_class != "red" %}
                 !?{% endif %}
         </label>
     </div>
 
-    <div class="availability-progress {{ variation.computed_availability|availability_class }}">
+    <div class="availability-progress {{ variation.get_computed_availability|availability_class }}">
         {% if variation.count != None %}
             <div class="fill" style="width: {{ variation.availability_progress }}"></div>
         {% endif %}

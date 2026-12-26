@@ -208,17 +208,17 @@ class SizeVariation(models.Model):
     def is_count_disabled(self):
         return self.count_disabled_until and self.count_disabled_until > timezone.now()
 
-    @property
-    def computed_availability(self):
-        if self.count is None:
+    def get_computed_availability(self, for_count=None):
+        count = for_count if for_count is not None else self.count
+        open_availability = (self.amount_initial or 0) - (self.amount_preordered or 0)
+
+        if count is None:
             return None
 
-        if self.count == 0:
+        if count <= 0:
             return SizeVariation.STATE_SOLD_OUT
 
-        if self.count <= 2 or (
-            self.amount_initial is not None and self.count < self.amount_initial * 0.1
-        ):
+        if count <= 2 or (count < open_availability * 0.1):
             return SizeVariation.STATE_FEW_AVAILABLE
 
         return SizeVariation.STATE_MANY_AVAILABLE

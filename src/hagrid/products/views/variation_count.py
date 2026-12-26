@@ -229,7 +229,7 @@ def variation_count(request, code, variation_id=None):
                 )
                 if new_availability != old_availability and availability_information_available:
                     if new_availability == "automatic":
-                        new_availability = variation.computed_availability
+                        new_availability = variation.get_computed_availability()
                     variation.availability = new_availability
                     variation.save()
                     AvailabilityEvent(
