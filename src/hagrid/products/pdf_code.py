@@ -133,7 +133,7 @@ def generate_access_code_pdf(request, access_codes, filename: str):
             fill=0,
         )
 
-        html = "<font size=20>Count me!</font><br /><br />"
+        html = f"<font size=20>Count me!</font><br />{access_code.name}<br /><br />"
 
         products = access_code.products.all()
         if products:
