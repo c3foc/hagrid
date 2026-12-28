@@ -775,6 +775,7 @@ dependencies = [
     { name = "qrcode" },
     { name = "redis" },
     { name = "reportlab" },
+    { name = "requests" },
     { name = "sqlparse" },
 ]
 
@@ -813,6 +814,7 @@ requires-dist = [
     { name = "qrcode", specifier = "==7.4.2" },
     { name = "redis", specifier = ">=8.1.0" },
     { name = "reportlab", specifier = ">=5.2.0" },
+    { name = "requests", specifier = ">=2.34.2" },
     { name = "sqlparse", specifier = "==0.6.1" },
 ]
 
