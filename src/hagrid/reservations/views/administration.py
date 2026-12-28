@@ -141,7 +141,7 @@ class ReservationAdministrationView(LoginRequiredMixin, View):
             request,
             self.template_name,
             {
-                "reservations": Reservation.objects.filter(event=event),
+                "reservations": Reservation.objects.filter(event=event).order_by("id"),
                 "state_buttons": self.state_buttons,
                 "event": event,
             },
