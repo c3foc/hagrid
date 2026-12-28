@@ -65,6 +65,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("reservations/", include("hagrid.reservations.urls")),
     path("gallery/", include("hagrid.gallery.urls")),
+    path("operator/shifts/", include("hagrid.engelsystem.urls")),
     path(
         "api/events/availability-display/",
         include(django_eventstream.urls),

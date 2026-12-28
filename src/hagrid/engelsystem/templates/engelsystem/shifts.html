@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Print shift list</h1>
+
+    {% if shifts %}
+        <form method="get" action="{% url 'engelsystem_shift_pdf' %}">
+            <label class="form-label" for="shift">Shift</label>
+            <select class="form-select mb-3" name="shift" id="shift" required>
+                <option value="">Select a shift</option>
+                {% for shift in shifts %}
+                    <option value="{{ shift.id }}">
+                        {{ shift.starts_at|date:"D d.m. H:i" }}–{{ shift.ends_at|date:"H:i" }}
+                        · {{ shift.shift_type }}{% if shift.name != shift.shift_type %}: {{ shift.name }}{% endif %} · {{ shift.location }}
+                        ({{ shift.angel_count }} angel{{ shift.angel_count|pluralize }})
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Download PDF</button>
+        </form>
+    {% elif shifts is not None %}
+        <p>There are no current or upcoming shifts.</p>
+    {% endif %}
+{% endblock %}
