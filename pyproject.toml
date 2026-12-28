@@ -33,6 +33,7 @@ dependencies = [
     "daphne>=4.2.2",
     "django-htmx>=1.27.0",
     "redis>=8.1.0",
+    "requests>=2.34.2",
 ]
 
 [dependency-groups]

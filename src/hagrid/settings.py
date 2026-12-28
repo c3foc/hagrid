@@ -102,6 +102,11 @@ ADMINS = getaddresses([env("ADMINS")])
 
 DATA_UPLOAD_MAX_NUMBER_FIELDS = None
 
+# Engelsystem instance and shift types for printing shift lists
+ENGELSYSTEM_URL = env.str("ENGELSYSTEM_URL", "https://engel.events.ccc.de").rstrip("/")
+ENGELSYSTEM_API_KEY = env.str("ENGELSYSTEM_API_KEY", "")
+ENGELSYSTEM_SHIFT_TYPE_IDS = env.list("ENGELSYSTEM_SHIFT_TYPE_IDS", cast=int, default=[3, 4])
+
 # Application definition
 INSTALLED_APPS = [
     "daphne",
@@ -120,6 +125,7 @@ INSTALLED_APPS = [
     "hagrid.gallery",
     "hagrid.api",
     "hagrid.operations",
+    "hagrid.engelsystem",
     "hagrid.staticpages",
     "hagrid.themes",
 ]

@@ -53,6 +53,9 @@ Make sure to adjust the following settings in a `.env` file for use in productio
 * `ADMINS` for whom to mail for admin notifications
 * `CACHE_URL` for the default cache
 * `EVENTSTREAM_REDIS` for the eventstream redis
+* `ENGELSYSTEM_URL` for the Engelsystem instance used to print shift lists (default: `https://engel.events.ccc.de`)
+* `ENGELSYSTEM_API_KEY` for the API key from the settings of an Engelsystem account with API access. All logged-in users load shifts with this key.
+* `ENGELSYSTEM_SHIFT_TYPE_IDS` for the comma-separated shift types whose shifts can be printed (default: `3,4`)
 
 hagrid requires an ASGI server like daphne to run. django-eventstreams requires some system to persist receivers (we use redis). You must use something like nginx to serve static and media files directly and proxy requests to the ASGI server. The files are stored in the data dir subdirectory `public`, under the paths `publicmedia/` and `static` respectively. 
 
