@@ -245,7 +245,8 @@ def variation_count(request, code, variation_id=None):
                 )
                 return redirect("variation_count", code)
             return redirect(
-                reverse("variation_count_success") + f"?total={total}&items_changed={items_changed}"
+                reverse("variation_count_success")
+                + f"?total={total}&items_changed={items_changed}&code={code}"
             )
 
     if variation_id:
@@ -281,6 +282,7 @@ def variation_count_success(request):
     try:
         total = int(request.GET.get("total"))
         items_changed = int(request.GET.get("items_changed"))
+        code = request.GET.get("code")
     except (ValueError, TypeError) as _e:
         raise Http404()
 
@@ -290,6 +292,7 @@ def variation_count_success(request):
         {
             "total": total,
             "items_changed": items_changed,
+            "code": code,
         },
     )
 

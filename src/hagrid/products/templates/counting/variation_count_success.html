@@ -4,5 +4,8 @@
     <h1>Counted items</h1>
     <p>Thank you for counting {{total}} items across {{items_changed}} products.</p>
     <p>You're such an angel!</p>
+    <p>
+        Click <a href="{% url 'variation_count' code=code %}">here</a> to continue counting the remaining items for this code.
+    </p>
     <p><a href="/">Back to the dashboard</a></p>
 {% endblock %}
